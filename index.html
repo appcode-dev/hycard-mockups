@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyCard - Screen Mockups</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #E9ECEF;
+    color: #212529;
+    padding: 40px 20px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #1A1A2E;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #6C757D;
+    font-size: 14px;
+    margin-bottom: 48px;
+  }
+  .screens {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 48px;
+  }
+  .screen-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .screen-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1A1A2E;
+    margin-bottom: 6px;
+  }
+  .screen-route {
+    font-size: 11px;
+    color: #ADB5BD;
+    font-family: monospace;
+    margin-bottom: 12px;
+  }
+  .phone {
+    width: 360px;
+    height: 720px;
+    background: #fff;
+    border-radius: 40px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15), 0 0 0 2px #1A1A2E;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 28px;
+    background: #1A1A2E;
+    border-radius: 20px;
+    z-index: 10;
+  }
+  .status-bar {
+    height: 48px;
+    background: #1A1A2E;
+    flex-shrink: 0;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: #1A1A2E;
+    color: #fff;
+    font-weight: 600;
+    font-size: 17px;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+  .header .back { font-size: 20px; cursor: pointer; }
+  .header .spacer { flex: 1; }
+  .header .icon { font-size: 18px; opacity: 0.8; }
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background: #F8F9FA;
+  }
+  .tab-bar {
+    display: flex;
+    border-top: 1px solid #DEE2E6;
+    background: #fff;
+    flex-shrink: 0;
+    padding: 8px 0 20px;
+  }
+  .tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    color: #ADB5BD;
+  }
+  .tab.active { color: #1A1A2E; }
+  .tab .tab-icon { font-size: 20px; }
+  .tab .badge {
+    position: relative;
+  }
+  .tab .badge::after {
+    content: '2';
+    position: absolute;
+    top: -4px;
+    right: -10px;
+    background: #E94560;
+    color: #fff;
+    font-size: 9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  /* Components */
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid #DEE2E6;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: #6C757D;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .btn-primary {
+    background: #1A1A2E;
+    color: #fff;
+  }
+  .btn-outline {
+    background: #fff;
+    color: #1A1A2E;
+    border: 1.5px solid #1A1A2E;
+  }
+  .btn-danger {
+    background: #fff;
+    color: #E94560;
+    border: 1.5px solid #E94560;
+  }
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    width: auto;
+    border-radius: 6px;
+    margin-bottom: 0;
+  }
+  .btn-approve {
+    background: #2D9F5C;
+    color: #fff;
+  }
+  .btn-deny {
+    background: #fff;
+    color: #DC3545;
+    border: 1px solid #DC3545;
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-row .btn { flex: 1; }
+  .input-group {
+    margin-bottom: 14px;
+  }
+  .input-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6C757D;
+    margin-bottom: 4px;
+  }
+  .input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #DEE2E6;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+    color: #212529;
+  }
+  .input:focus { border-color: #1A1A2E; outline: none; }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6C757D;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 16px 0 8px;
+  }
+  .section-title:first-child { margin-top: 0; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .dot-green { background: #2D9F5C; }
+  .dot-blue { background: #3B82F6; }
+  .dot-gray { background: #ADB5BD; }
+  .status-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .chip-green { background: #D4EDDA; color: #155724; }
+  .chip-red { background: #F8D7DA; color: #721C24; }
+  .chip-yellow { background: #FFF3CD; color: #856404; }
+  .chip-gray { background: #E9ECEF; color: #6C757D; }
+  .divider {
+    height: 1px;
+    background: #E9ECEF;
+    margin: 10px 0;
+  }
+  .code-display {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .code-digit {
+    width: 40px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1A1A2E;
+    background: #F8F9FA;
+    border: 2px solid #1A1A2E;
+    border-radius: 8px;
+  }
+  .code-inline {
+    font-family: monospace;
+    font-size: 14px;
+    color: #1A1A2E;
+    background: #F1F3F5;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .player-card {
+    background: #fff;
+    border: 1px solid #DEE2E6;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  .player-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .player-name {
+    font-weight: 600;
+    font-size: 14px;
+    flex: 1;
+  }
+  .player-role {
+    font-size: 14px;
+  }
+  .player-stats {
+    font-size: 12px;
+    color: #6C757D;
+    margin-top: 4px;
+  }
+  .player-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pending-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 6px 8px;
+    background: #FFF3CD;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #856404;
+  }
+  .pending-bar .spacer { flex: 1; }
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1A1A2E, #0F3460);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 auto 8px;
+  }
+  .center { text-align: center; }
+  .muted { color: #6C757D; font-size: 13px; }
+  .small { font-size: 12px; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mb-4 { margin-bottom: 4px; }
+  .mb-8 { margin-bottom: 8px; }
+  .mb-16 { margin-bottom: 16px; }
+  .flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .banner {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .banner-warning {
+    background: #FFF3CD;
+    color: #856404;
+    border: 1px solid #FFE69C;
+  }
+  .banner-success {
+    background: #D4EDDA;
+    color: #155724;
+    border: 1px solid #A3CFBB;
+  }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+  .stat-label { color: #6C757D; }
+  .stat-value { font-weight: 600; }
+  .stat-positive { color: #2D9F5C; }
+  .stat-negative { color: #E94560; }
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-text { color: #6C757D; font-size: 14px; }
+  .notif-card {
+    background: #fff;
+    border: 1px solid #DEE2E6;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  .notif-unread {
+    border-left: 3px solid #3B82F6;
+  }
+  .notif-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .notif-type {
+    font-weight: 600;
+    font-size: 13px;
+    flex: 1;
+  }
+  .notif-time {
+    font-size: 11px;
+    color: #ADB5BD;
+  }
+  .notif-body {
+    font-size: 13px;
+    color: #6C757D;
+    margin-bottom: 8px;
+  }
+  .notif-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  .summary-header {
+    padding: 16px;
+    background: #1A1A2E;
+    color: #fff;
+    margin: -16px -16px 16px;
+    border-radius: 0;
+  }
+  .summary-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .summary-header .muted {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+  }
+  .settlement-card {
+    background: #fff;
+    border: 1px solid #DEE2E6;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+  }
+  .settlement-flow {
+    flex: 1;
+    font-size: 14px;
+  }
+  .settlement-arrow {
+    color: #E94560;
+    font-weight: 600;
+    margin: 0 6px;
+  }
+  .settlement-amount {
+    font-weight: 700;
+    font-size: 16px;
+    color: #1A1A2E;
+  }
+  .breakdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .breakdown-table th {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 2px solid #DEE2E6;
+    font-weight: 600;
+    color: #6C757D;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+  .breakdown-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid #F1F3F5;
+  }
+  .breakdown-table td:last-child { font-weight: 600; }
+  .game-info-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #F1F3F5;
+    font-size: 13px;
+    color: #6C757D;
+    flex-shrink: 0;
+  }
+  .game-info-bar .code { font-weight: 600; color: #1A1A2E; font-family: monospace; }
+  .game-info-bar .copy { cursor: pointer; font-size: 14px; }
+  .game-info-bar .spacer { flex: 1; }
+  .welcome-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 40px 24px;
+    text-align: center;
+    background: linear-gradient(180deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+    color: #fff;
+  }
+  .welcome-logo {
+    font-size: 56px;
+    margin-bottom: 16px;
+  }
+  .welcome-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .welcome-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 32px;
+  }
+  .welcome-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 16px;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .welcome-card .label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+  .welcome-card .value {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .welcome-hint {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin: 12px 0 24px;
+  }
+  .btn-welcome {
+    background: #E94560;
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    width: 100%;
+    cursor: pointer;
+  }
+  .return-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .return-input .input { flex: 1; }
+  .return-input .check {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #2D9F5C;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    flex-shrink: 0;
+  }
+  .game-preview {
+    background: #fff;
+    border: 1.5px solid #1A1A2E;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .game-preview .name {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .game-preview .detail {
+    font-size: 13px;
+    color: #6C757D;
+    margin-bottom: 2px;
+  }
+  .code-input-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 24px 0;
+  }
+  .code-input {
+    width: 40px;
+    height: 48px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    border: 2px solid #DEE2E6;
+    border-radius: 8px;
+    color: #1A1A2E;
+  }
+  .code-input:focus {
+    border-color: #1A1A2E;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>HyCard</h1>
+<p class="subtitle">MVP1 Screen Mockups &middot; 9 Screens &middot; Low-to-Mid Fidelity</p>
+
+<div class="screens">
+
+  <!-- 1. Welcome Screen -->
+  <div class="screen-wrapper">
+    <div class="screen-label">1. Welcome</div>
+    <div class="screen-route">app/welcome.tsx</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="welcome-hero">
+        <div class="welcome-logo">&#9824;</div>
+        <div class="welcome-title">HyCard</div>
+        <div class="welcome-sub">Track your poker nights</div>
+        <div class="welcome-card">
+          <div class="label">Your username</div>
+          <div class="value">player26489</div>
+        </div>
+        <div class="welcome-hint">You can change this later in your profile.</div>
+        <button class="btn-welcome">Get Started &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Home Screen -->
+  <div class="screen-wrapper">
+    <div class="screen-label">2. Home</div>
+    <div class="screen-route">app/(tabs)/index.tsx</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="header">
+        <span>HyCard</span>
+        <span class="spacer"></span>
+      </div>
+      <div class="content">
+        <div class="btn-row mb-16">
+          <button class="btn btn-primary">+ Create Game</button>
+          <button class="btn btn-outline">&#9000; Join Game</button>
+        </div>
+
+        <div class="section-title">Active Games</div>
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <div class="card-title"><span class="dot dot-green"></span>Friday Poker</div>
+              <div class="card-sub">4 players &middot; $400 pot</div>
+            </div>
+            <div class="card-sub">2h ago</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <div class="card-title"><span class="dot dot-green"></span>Weekend Game</div>
+              <div class="card-sub">6 players &middot; $1,200 pot</div>
+            </div>
+            <div class="card-sub">30m ago</div>
+          </div>
+        </div>
+
+        <div class="section-title">Past Games</div>
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <div class="card-title">Thursday Night</div>
+              <div class="card-sub"><span class="status-chip chip-green">Completed</span> &middot; Feb 13</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <div class="card-title">Cancelled Game</div>
+              <div class="card-sub"><span class="status-chip chip-gray">Cancelled</span> &middot; Feb 10</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab active"><span class="tab-icon">&#127968;</span>Home</div>
+        <div class="tab"><span class="tab-icon badge">&#128276;</span>Notifs</div>
+        <div class="tab"><span class="tab-icon">&#128100;</span>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Profile Screen -->
+  <div class="screen-wrapper">
+    <div class="screen-label">3. Profile</div>
+    <div class="screen-route">app/(tabs)/profile.tsx</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="header">
+        <span>Profile</span>
+      </div>
+      <div class="content">
+        <div class="center mb-16">
+          <div class="avatar">P</div>
+          <div style="font-weight:600;font-size:16px;">player26489</div>
+          <div class="muted">Member since Feb 2026</div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">Username</div>
+          <input class="input" value="player26489" readonly>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">Bio</div>
+          <input class="input" value="Poker enthusiast" readonly>
+        </div>
+
+        <button class="btn btn-primary mt-8">Save Changes</button>
+      </div>
+      <div class="tab-bar">
+        <div class="tab"><span class="tab-icon">&#127968;</span>Home</div>
+        <div class="tab"><span class="tab-icon">&#128276;</span>Notifs</div>
+        <div class="tab active"><span class="tab-icon">&#128100;</span>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Notifications Screen -->
+  <div class="screen-wrapper">
+    <div class="screen-label">4. Notifications</div>
+    <div class="screen-route">app/(tabs)/notifications.tsx</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="header">
+        <span>Notifications</span>
+      </div>
+      <div class="content">
+        <div class="notif-card notif-unread">
+          <div class="notif-header">
+            <span>&#128308;</span>
+            <span class="notif-type">Join Request</span>
+            <span class="notif-time">5 min ago</span>
+          </div>
+          <div class="notif-body">player42 wants to join Friday Poker</div>
+          <div class="notif-actions">
+            <button class="btn btn-sm btn-approve">Approve</button>
+            <button class="btn btn-sm btn-deny">Deny</button>
+          </div>
+        </div>
+
+        <div class="notif-card notif-unread">
+          <div class="notif-header">
+            <span>&#128260;</span>
+            <span class="notif-type">Rebuy Request</span>
+            <span class="notif-time">12 min ago</span>
+          </div>
+          <div class="notif-body">player78 requests a $50 rebuy in Friday Poker</div>
+          <div class="notif-actions">
+            <button class="btn btn-sm btn-approve">Approve</button>
+            <button class="btn btn-sm btn-deny">Deny</button>
+          </div>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-header">
+            <span>&#9989;</span>
+            <span class="notif-type">Game Ended</span>
+            <span class="notif-time">1 day ago</span>
+          </div>
+          <div class="notif-body">Thursday Night has ended. View payouts.</div>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-header">
+            <span>&#128176;</span>
+            <span class="notif-type">Payout Ready</span>
+            <span class="notif-time">1 day ago</span>
+          </div>
+          <div class="notif-body">Settlement for Thursday Night is ready. You owe $50.</div>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab"><span class="tab-icon">&#127968;</span>Home</div>
+        <div class="tab active"><span class="tab-icon">&#128276;</span>Notifs</div>
+        <div class="tab"><span class="tab-icon">&#128100;</span>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Create Game Screen -->
+  <div class="screen-wrapper">
+    <div class="screen-label">5. Create Game</div>
+    <div class="screen-route">app/game/create.tsx</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="header">
+        <span class="back">&larr;</span>
+        <span>Create Game</span>
+      </div>
+      <div class="content">
+        <div class="input-group">
+          <div class="input-label">Game Name</div>
+          <input class="input" value="player26489-021426" readonly>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">Buy-in Amount ($)</div>
+          <input class="input" value="100" readonly>
+        </div>
+
+        <button class="btn btn-primary mt-16">Create Game &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5b. Create Game - Success -->
+  <div class="screen-wrapper">
+    <div class="screen-label">5b. Game Created</div>
+    <div class="screen-route">app/game/create.tsx (success)</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="header">
+        <span class="back">&larr;</span>
+        <span>Game Created!</span>
+      </div>
+      <div class="content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <div class="muted mb-8">Share this code with players</div>
+        <div class="code-display">
+          <div class="code-digit">4</div>
+          <div class="code-digit">8</div>
+          <div class="code-digit">2</div>
+          <div class="code-digit">7</div>
+          <div class="code-digit">1</div>
+          <div class="code-digit">9</div>
+        </div>
+        <div style="width:100%;margin-top:24px;">
+          <button class="btn btn-outline">&#128203; Copy Code</button>
+          <button class="btn btn-outline">&#128228; Share</button>
+          <button class="btn btn-primary">Go to Game &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Join Game Screen -->
+  <div class="screen-wrapper">
+    <div class="screen-label">6. Join Game</div>
+    <div class="screen-route">app/game/join.tsx</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="header">
+        <span class="back">&larr;</span>
+        <span>Join Game</span>
+      </div>
+      <div class="content">
+        <div class="center muted mb-8">Enter the 6-digit game code to join.</div>
+
+        <div class="code-input-row">
+          <input class="code-input" value="4" maxlength="1" readonly>
+          <input class="code-input" value="8" maxlength="1" readonly>
+          <input class="code-input" value="2" maxlength="1" readonly>
+          <input class="code-input" value="7" maxlength="1" readonly>
+          <input class="code-input" value="1" maxlength="1" readonly>
+          <input class="code-input" value="9" maxlength="1" readonly>
+        </div>
+
+        <div class="game-preview">
+          <div class="name">Friday Poker</div>
+          <div class="detail">Hosted by player26489</div>
+          <div class="detail">Buy-in: $100</div>
+          <div class="detail">4 players joined</div>
+        </div>
+
+        <button class="btn btn-primary">Request to Join &rarr;</button>
+        <div class="center muted small mt-8">Your join request will be sent to the game admin.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7a. Live Game - Admin View -->
+  <div class="screen-wrapper">
+    <div class="screen-label">7a. Live Game (Admin)</div>
+    <div class="screen-route">app/game/[id]/index.tsx</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="header">
+        <span class="back">&larr;</span>
+        <span>Friday Poker</span>
+        <span class="spacer"></span>
+        <span class="icon">&#128228;</span>
+        <span class="icon">&#9881;</span>
+      </div>
+      <div class="game-info-bar">
+        <span>Code: </span><span class="code">482719</span><span class="copy">&#128203;</span>
+        <span class="spacer"></span>
+        <span>$600 pot &middot; 4 players</span>
+      </div>
+      <div class="content" style="padding:12px;">
+        <div class="player-card">
+          <div class="player-row">
+            <span class="player-role">&#128081;</span>
+            <span class="player-name">player26489 <span class="small muted">(You)</span></span>
+          </div>
+          <div class="player-stats">In: $200 &middot; Return: &mdash;</div>
+          <div class="player-actions">
+            <button class="btn btn-sm btn-outline">+ Rebuy</button>
+            <button class="btn btn-sm btn-outline">End &#8617;</button>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <div class="player-row">
+            <span class="player-role">&#128737;</span>
+            <span class="player-name">player42 <span class="small muted">(co-admin)</span></span>
+          </div>
+          <div class="player-stats">In: $100 &middot; Return: &mdash;</div>
+          <div class="player-actions">
+            <button class="btn btn-sm btn-outline">+ Rebuy</button>
+            <button class="btn btn-sm btn-outline">End &#8617;</button>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <div class="player-row">
+            <span class="player-name">player78</span>
+          </div>
+          <div class="player-stats">In: $200 &middot; Return: &mdash;</div>
+          <div class="pending-bar">
+            &#128260; Pending: $50 rebuy
+            <span class="spacer"></span>
+            <button class="btn btn-sm btn-approve" style="padding:4px 10px;">&#10003;</button>
+            <button class="btn btn-sm btn-deny" style="padding:4px 10px;">&#10005;</button>
+          </div>
+          <div class="player-actions">
+            <button class="btn btn-sm btn-outline">+ Rebuy</button>
+            <button class="btn btn-sm btn-outline">End &#8617;</button>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <div class="player-row">
+            <span class="player-name">Dave <span class="small muted">(non-app)</span></span>
+          </div>
+          <div class="player-stats">In: $100 &middot; Return: &mdash;</div>
+          <div class="player-actions">
+            <button class="btn btn-sm btn-outline">+ Rebuy</button>
+            <button class="btn btn-sm btn-outline">End &#8617;</button>
+          </div>
+        </div>
+
+        <button class="btn btn-outline mt-8">+ Add Player</button>
+
+        <div class="btn-row mt-8">
+          <button class="btn btn-primary">End Game</button>
+          <button class="btn btn-danger">Cancel</button>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab active"><span class="tab-icon">&#127968;</span>Home</div>
+        <div class="tab"><span class="tab-icon badge">&#128276;</span>Notifs</div>
+        <div class="tab"><span class="tab-icon">&#128100;</span>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7b. Live Game - Player View -->
+  <div class="screen-wrapper">
+    <div class="screen-label">7b. Live Game (Player)</div>
+    <div class="screen-route">app/game/[id]/index.tsx</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="header">
+        <span class="back">&larr;</span>
+        <span>Friday Poker</span>
+      </div>
+      <div class="game-info-bar">
+        <span>Code: </span><span class="code">482719</span>
+        <span class="spacer"></span>
+        <span>$600 pot &middot; 4 players</span>
+      </div>
+      <div class="content">
+        <div class="section-title" style="margin-top:0;">Your Stats</div>
+        <div class="card">
+          <div class="stat-row">
+            <span class="stat-label">Total In</span>
+            <span class="stat-value">$200</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Returned</span>
+            <span class="stat-value">&mdash;</span>
+          </div>
+        </div>
+
+        <div class="section-title">Your Transactions</div>
+        <div class="card">
+          <div class="flex-between mb-4">
+            <span class="small">Buy-in</span>
+            <span><span class="small" style="font-weight:600;">$100</span> <span class="status-chip chip-green">Approved</span></span>
+          </div>
+          <div class="flex-between">
+            <span class="small">Rebuy</span>
+            <span><span class="small" style="font-weight:600;">$100</span> <span class="status-chip chip-green">Approved</span></span>
+          </div>
+        </div>
+
+        <div class="section-title">All Players</div>
+        <div class="card">
+          <div class="flex-between mb-4">
+            <span class="small">&#128081; player26489</span>
+            <span class="small" style="font-weight:600;">In: $200</span>
+          </div>
+          <div class="flex-between mb-4">
+            <span class="small">&#128737; player42</span>
+            <span class="small" style="font-weight:600;">In: $100</span>
+          </div>
+          <div class="flex-between mb-4">
+            <span class="small">player78 (You)</span>
+            <span class="small" style="font-weight:600;">In: $200</span>
+          </div>
+          <div class="flex-between">
+            <span class="small">Dave</span>
+            <span class="small" style="font-weight:600;">In: $100</span>
+          </div>
+        </div>
+
+        <div class="btn-row mt-8">
+          <button class="btn btn-outline">Request Rebuy</button>
+          <button class="btn btn-primary">End My Session</button>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab active"><span class="tab-icon">&#127968;</span>Home</div>
+        <div class="tab"><span class="tab-icon">&#128276;</span>Notifs</div>
+        <div class="tab"><span class="tab-icon">&#128100;</span>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. End Game Screen -->
+  <div class="screen-wrapper">
+    <div class="screen-label">8. End Game</div>
+    <div class="screen-route">app/game/[id]/end.tsx</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="header">
+        <span class="back">&larr;</span>
+        <span>End Game</span>
+      </div>
+      <div class="content">
+        <div class="muted mb-8">Log return amounts for each player.</div>
+
+        <div class="card mb-8">
+          <div class="stat-row">
+            <span class="stat-label">Total Bought</span>
+            <span class="stat-value">$600</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Total Returned</span>
+            <span class="stat-value">$450</span>
+          </div>
+        </div>
+
+        <div class="banner banner-warning">
+          &#9888; Discrepancy: <strong>-$150</strong> &mdash; Must be $0 to finish
+        </div>
+
+        <div class="player-card">
+          <div class="player-row">
+            <span class="player-name">player26489</span>
+            <span class="small muted">In: $200</span>
+          </div>
+          <div class="return-input mt-8">
+            <span class="small" style="white-space:nowrap;">Return $</span>
+            <input class="input" value="200" readonly style="margin-bottom:0;">
+            <button class="return-input check">&#10003;</button>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <div class="player-row">
+            <span class="player-name">player42</span>
+            <span class="small muted">In: $100</span>
+          </div>
+          <div class="return-input mt-8">
+            <span class="small" style="white-space:nowrap;">Return $</span>
+            <input class="input" value="150" readonly style="margin-bottom:0;">
+            <button class="return-input check">&#10003;</button>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <div class="player-row">
+            <span class="player-name">player78</span>
+            <span class="small muted">In: $200</span>
+          </div>
+          <div class="return-input mt-8">
+            <span class="small" style="white-space:nowrap;">Return $</span>
+            <input class="input" value="100" readonly style="margin-bottom:0;">
+            <button class="return-input check">&#10003;</button>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <div class="player-row">
+            <span class="player-name">Dave <span class="small muted">(non-app)</span></span>
+            <span class="small muted">In: $100</span>
+          </div>
+          <div class="return-input mt-8">
+            <span class="small" style="white-space:nowrap;">Return $</span>
+            <input class="input" value="" placeholder="0" readonly style="margin-bottom:0;">
+            <button class="return-input check" style="background:#DEE2E6;color:#6C757D;">&#10003;</button>
+          </div>
+          <div class="small muted mt-8">Defaults to $0 if empty</div>
+        </div>
+
+        <button class="btn btn-primary mt-16" style="opacity:0.4;cursor:not-allowed;">Complete Game &rarr;</button>
+        <div class="center small muted mt-8">Fix discrepancy to enable</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Payout Summary -->
+  <div class="screen-wrapper">
+    <div class="screen-label">9. Payout Summary</div>
+    <div class="screen-route">app/game/[id]/payout.tsx</div>
+    <div class="phone">
+      <div class="status-bar"></div>
+      <div class="header">
+        <span class="back">&larr;</span>
+        <span>Payout Summary</span>
+      </div>
+      <div class="content">
+        <div class="summary-header">
+          <h2>Friday Poker</h2>
+          <div class="muted">Completed &middot; Feb 14, 2026</div>
+        </div>
+
+        <div class="section-title">Settlements</div>
+        <div class="settlement-card">
+          <div class="settlement-flow">
+            <strong>Bob</strong>
+            <span class="settlement-arrow">&rarr;</span>
+            <strong>Alice</strong>
+          </div>
+          <div class="settlement-amount">$100</div>
+        </div>
+        <div class="settlement-card">
+          <div class="settlement-flow">
+            <strong>Dave</strong>
+            <span class="settlement-arrow">&rarr;</span>
+            <strong>Charlie</strong>
+          </div>
+          <div class="settlement-amount">$100</div>
+        </div>
+
+        <div class="section-title flex-between">
+          <span>Player Breakdown</span>
+          <span style="font-size:16px;cursor:pointer;">&#9660;</span>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="breakdown-table">
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>In</th>
+                <th>Ret</th>
+                <th>Net</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Alice</td>
+                <td>$100</td>
+                <td>$200</td>
+                <td class="stat-positive">+$100</td>
+              </tr>
+              <tr>
+                <td>Bob</td>
+                <td>$150</td>
+                <td>$50</td>
+                <td class="stat-negative">-$100</td>
+              </tr>
+              <tr>
+                <td>Charlie</td>
+                <td>$200</td>
+                <td>$300</td>
+                <td class="stat-positive">+$100</td>
+              </tr>
+              <tr>
+                <td>Dave</td>
+                <td>$100</td>
+                <td>$0</td>
+                <td class="stat-negative">-$100</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="center muted mt-16" style="font-size:12px;">
+          Total: $550 in &middot; $550 out
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="text-align:center;margin-top:48px;padding:24px;color:#ADB5BD;font-size:12px;">
+  HyCard MVP1 &middot; 11 views across 9 screens &middot; Generated Feb 2026
+</div>
+
+</body>
+</html>
