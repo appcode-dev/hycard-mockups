@@ -489,53 +489,109 @@
     background: linear-gradient(180deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
     color: #fff;
   }
-  .welcome-logo {
-    font-size: 56px;
+  .icon-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     margin-bottom: 16px;
-    animation:
-      spadeEntrance 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards,
-      spadeGlow 0.6s 1.5s ease-out forwards;
-    filter: drop-shadow(0 0 0px rgba(233, 69, 96, 0));
+  }
+  .icon-wrapper::after {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 18px;
+    background: radial-gradient(ellipse at center, 
+        rgba(0, 0, 0, 0.7) 0%, 
+        rgba(0, 0, 0, 0.3) 50%, 
+        rgba(0, 0, 0, 0) 80%
+    );
+    border-radius: 50%;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: blur(4px);
+    animation: shadowPulse 2s ease-in-out forwards;
+  }
+  .welcome-logo {
+    width: 80px;
+    height: 80px;
+    animation: jumpSpinShine 2s ease-in-out forwards;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
   }
 
-  @keyframes spadeEntrance {
+  @keyframes jumpSpinShine {
     0% {
-      transform: translateY(-300px) rotate(-45deg) scale(0.5);
-      opacity: 0;
-    }
-    15% {
-      opacity: 1;
+      transform: translateY(0) rotateY(0deg);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15)) brightness(1);
     }
     25% {
-      transform: translateY(-350px) rotate(90deg) scale(0.7);
+      transform: translateY(-25px) rotateY(0deg);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15)) brightness(1);
     }
     50% {
-      transform: translateY(-50px) rotate(270deg) scale(0.9);
+      transform: translateY(-25px) rotateY(360deg);
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2)) brightness(1.3);
     }
-    70% {
-      transform: translateY(0px) rotate(360deg) scale(1);
+    65% {
+      transform: translateY(0) rotateY(360deg);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15)) brightness(1);
+    }
+    72% {
+      transform: translateY(0) rotateY(360deg);
+      filter: drop-shadow(0 0 8px rgba(255, 215, 100, 0.3)) 
+              drop-shadow(0 0 16px rgba(255, 200, 50, 0.2)) 
+              brightness(1.1);
     }
     80% {
-      transform: translateY(-20px) rotate(370deg) scale(1.05);
+      transform: translateY(0) rotateY(360deg);
+      filter: drop-shadow(0 0 20px rgba(255, 215, 100, 0.7)) 
+              drop-shadow(0 0 40px rgba(255, 200, 50, 0.5)) 
+              brightness(1.25);
     }
-    90% {
-      transform: translateY(5px) rotate(358deg) scale(0.98);
+    88% {
+      transform: translateY(0) rotateY(360deg);
+      filter: drop-shadow(0 0 25px rgba(255, 215, 100, 0.9)) 
+              drop-shadow(0 0 50px rgba(255, 200, 50, 0.6)) 
+              brightness(1.3);
+    }
+    94% {
+      transform: translateY(0) rotateY(360deg);
+      filter: drop-shadow(0 0 18px rgba(255, 215, 100, 0.6)) 
+              drop-shadow(0 0 35px rgba(255, 200, 50, 0.4)) 
+              brightness(1.15);
     }
     100% {
-      transform: translateY(0px) rotate(360deg) scale(1);
-      opacity: 1;
+      transform: translateY(0) rotateY(360deg);
+      filter: drop-shadow(0 0 12px rgba(255, 215, 100, 0.4)) 
+              drop-shadow(0 0 25px rgba(255, 200, 50, 0.25)) 
+              drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15)) 
+              brightness(1.08);
     }
   }
 
-  @keyframes spadeGlow {
+  @keyframes shadowPulse {
     0% {
-      filter: drop-shadow(0 0 0px rgba(233, 69, 96, 0));
+      transform: translateX(-50%) scaleX(1) scaleY(1);
+      opacity: 0.3;
+    }
+    25% {
+      transform: translateX(-50%) scaleX(0.7) scaleY(0.8);
+      opacity: 0.15;
     }
     50% {
-      filter: drop-shadow(0 0 20px rgba(233, 69, 96, 0.8));
+      transform: translateX(-50%) scaleX(0.7) scaleY(0.8);
+      opacity: 0.15;
+    }
+    75% {
+      transform: translateX(-50%) scaleX(1) scaleY(1);
+      opacity: 0.3;
     }
     100% {
-      filter: drop-shadow(0 0 8px rgba(233, 69, 96, 0.3));
+      transform: translateX(-50%) scaleX(1) scaleY(1);
+      opacity: 0.3;
     }
   }
   .welcome-title {
@@ -653,7 +709,9 @@
     <div class="phone">
       <div class="status-bar"></div>
       <div class="welcome-hero">
-        <div class="welcome-logo">&#9824;</div>
+        <div class="icon-wrapper">
+          <img class="welcome-logo" src="hycard-logo.png" alt="HyCard Logo">
+        </div>
         <div class="welcome-title">HyCard</div>
         <div class="welcome-sub">Track your poker nights</div>
         <div class="welcome-card">
